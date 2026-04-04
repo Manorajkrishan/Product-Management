@@ -13,12 +13,13 @@ A small **product management** UI built with **Next.js (App Router)** and **Tail
 ## Features
 
 - **CRUD**: create, list, update, delete products
-- **Fields**: name, price, description (optional), image URL (optional)
-- **Search**: filter by name or description on the home page
-- **Validation**: required name & price; price must be a non‑negative number; optional image must be `http`/`https`
-- **Toasts** on add, update, delete
+- **Dashboard UI**: card grid with hover polish; **edit** opens in a **modal** ( `/edit/[id]` still works and redirects to open the same editor )
+- **Fields**: name, price, description (optional), product picture via **file upload** or **image URL** (optional)
+- **Search** + **sort** (name A–Z / Z–A, price low–high / high–low, or order added)
+- **Validation** + **toasts** for feedback; **delete** uses a browser confirm
+- **Empty state** when there are no products
 - **Dark mode** toggle in the header
-- **Responsive** card grid and layout
+- **Responsive** `grid-cols-1 md:grid-cols-2 lg:grid-cols-3` layout
 
 ## Getting started
 
@@ -53,7 +54,7 @@ npm start
 
 ## Assumptions & possible improvements
 
-- **Images**: Implemented as **URLs only** (no file upload). `next/image` is used with `unoptimized` for arbitrary hosts; `remotePatterns` in `next.config.mjs` allows common remote URLs during optimization if you turn `unoptimized` off later.
+- **Images**: **Upload** stores a base64 data URL in `localStorage` (2MB max per file); **URL** still works. Large catalogs can hit browser storage limits — use smaller images or URLs for many products. `next/image` uses `unoptimized` for data URLs and remote hosts.
 - **Persistence**: Data is **per browser / per device**. Clearing site data removes products.
 - **IDs**: `crypto.randomUUID()` when available, with a time-based fallback.
 - **Future ideas**: CSV export, categories, drag-and-drop image upload to a third-party host, or a real API + database when a backend is required.

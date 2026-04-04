@@ -1,19 +1,18 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 
 function formatPrice(n) {
   if (typeof n !== "number" || Number.isNaN(n)) return "—";
   return new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(n);
 }
 
-export function ProductCard({ product, onDelete }) {
+export function ProductCard({ product, onEdit, onDelete }) {
   const { id, name, price, description, image } = product;
   const hasImage = typeof image === "string" && image.trim().length > 0;
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:border-sky-200 hover:shadow-md dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-sky-800">
+    <article className="group flex h-full origin-center flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition duration-200 hover:scale-105 hover:border-blue-200 hover:shadow-lg dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-blue-900/60">
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
         {hasImage ? (
           <Image
@@ -30,7 +29,7 @@ export function ProductCard({ product, onDelete }) {
           </div>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-4 p-4">
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h2 className="text-base font-semibold leading-snug text-slate-900 dark:text-white">{name}</h2>
           <span className="shrink-0 rounded-lg bg-sky-50 px-2 py-0.5 text-sm font-semibold text-sky-800 dark:bg-sky-950/60 dark:text-sky-200">
@@ -42,17 +41,18 @@ export function ProductCard({ product, onDelete }) {
         ) : (
           <p className="text-sm italic text-slate-400 dark:text-slate-500">No description</p>
         )}
-        <div className="mt-auto flex flex-wrap gap-2 pt-2">
-          <Link
-            href={`/edit/${id}`}
-            className="inline-flex flex-1 items-center justify-center rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-800 transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800 sm:flex-none"
+        <div className="mt-auto flex flex-wrap gap-3 pt-1">
+          <button
+            type="button"
+            onClick={() => onEdit(id)}
+            className="inline-flex flex-1 items-center justify-center rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-500 active:scale-[0.98] sm:flex-none"
           >
             Edit
-          </Link>
+          </button>
           <button
             type="button"
             onClick={() => onDelete(id)}
-            className="inline-flex flex-1 items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-medium text-red-800 transition hover:bg-red-100 dark:border-red-900/50 dark:bg-red-950/40 dark:text-red-200 dark:hover:bg-red-950/60 sm:flex-none"
+            className="inline-flex flex-1 items-center justify-center rounded-lg bg-red-600 px-3 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-red-500 active:scale-[0.98] sm:flex-none"
           >
             Delete
           </button>

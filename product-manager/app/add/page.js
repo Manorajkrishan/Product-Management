@@ -36,7 +36,7 @@ export default function AddProductPage() {
           Add product
         </h1>
         <p className="mt-1 text-slate-600 dark:text-slate-400">
-          Fill in the details below. Image can be any public https URL.
+          Fill in the details below. Add a picture by uploading a file or pasting an image URL.
         </p>
         <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-900/50">
           <ProductForm submitLabel="Create product" onSubmit={handleSubmit} />

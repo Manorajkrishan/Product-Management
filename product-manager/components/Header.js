@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "./ThemeToggle";
 
 const nav = [
-  { href: "/", label: "Products" },
+  { href: "/", label: "Dashboard" },
   { href: "/add", label: "Add product" },
 ];
 
