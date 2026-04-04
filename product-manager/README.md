@@ -59,6 +59,3 @@ npm start
 - **IDs**: `crypto.randomUUID()` when available, with a time-based fallback.
 - **Future ideas**: CSV export, categories, drag-and-drop image upload to a third-party host, or a real API + database when a backend is required.
 
-## Submission
-
-Push this folder to a GitHub repository and share the link. Include this README for setup and evaluation.
